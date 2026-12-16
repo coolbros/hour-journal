@@ -1,64 +1,68 @@
-# HourJournal — Hourly Accountability Tracker
+# HourJournal
 
-**HourJournal** is a sleek, distraction-free desktop application designed to help you stay accountable hour by hour throughout the day. It combines a 24-hour fill-in-the-blank progress journal with a monthly calendar view and productivity heatmaps.
+A lightweight desktop app for logging what you did each hour of the day. Built with Python, Tkinter, and SQLite, with no external dependencies or cloud sync.
 
----
+## Features
 
-## 🚀 How to Pin to Windows Taskbar
+- **Hourly journal view:** 24-hour list with a fill-in-the-blank text box per hour, highlighted current-hour card, and debounced auto-save.
+- **Tags and ratings:** One-click activity tags (`Deep Work`, `Work`, `Learn`, `Meeting`, `Break`, `Fitness`, `Distracted`) and a 1–5 star rating for each hour.
+- **Calendar view:** Monthly grid showing how many hours were logged each day and your current daily streak. Click any date to open that day's entries.
+- **Daily score and export:** Tracks hours logged out of 24 and exports any day to a Markdown table under `exports/`.
+- **Always on top:** Pin button keeps the window above other apps while you work.
 
-1. Open the folder: `C:\Users\Agastya\Downloads\HourJournal`
-2. You will see **`HourJournal.lnk`** (the shortcut with the custom indigo clock icon).
-3. **Right-click `HourJournal.lnk`**:
-   - On **Windows 11**: Click **"Show more options"** ➔ **"Pin to taskbar"**.
-   - On **Windows 10**: Click **"Pin to taskbar"** directly.
-4. That's it! HourJournal is now pinned to your Windows taskbar with its custom icon. Clicking it launches the app silently with no command prompt window.
+## Requirements
 
----
+- Python 3.x with `tkinter` and `sqlite3` (included in standard Windows Python installers; no `pip install` needed).
+- Windows 10 or 11 (for DPI scaling, `AppUserModelID`, and taskbar pinning).
 
-## ✨ Key Features
+## Running
 
-- **Hour-Wise Fill-in-the-Blank**:
-  - Each hour has its own card with time badge (e.g. `09:00 AM ➔ 10:00 AM`).
-  - Auto-highlights the **⚡ CURRENT HOUR** with an indigo glow so you always know where you are.
-  - Multi-line progress text input with seamless debounced **auto-save** as you type.
-- **Accountability Tags**:
-  - Quick 1-click tags: `🎯 Deep Work`, `💼 Work`, `📚 Learn`, `👥 Meeting`, `☕ Break`, `🏃 Fitness`, `⚠️ Distracted`.
-- **1–5 Star Rating**:
-  - Rate your energy, focus, or productivity for every hour (`★ ★ ★ ★ ★`).
-- **Calendar & Heatmap View**:
-  - Press the **`📅 Calendar View`** button (or press `Alt + Left` / `Esc`) to switch to a monthly calendar.
-  - Shows your **Daily Streak** (🔥) and total hours logged this month.
-  - Days are color-coded with green/cyan activity heatmaps based on logged hours.
-  - **Click any date** in the calendar to jump straight into that day's hour journal.
-- **⚡ Jump to Now**:
-  - Automatically scrolls to the current hour so you don't need to manually scroll.
-- **📌 Pin on Top**:
-  - Float the app above your IDE or browser windows while working.
-- **📑 Markdown Export**:
-  - Export your day's accomplishments into a clean Markdown table in the `exports/` folder.
-- **Offline & Private**:
-  - Stored in a local SQLite database (`journal.db`). Zero cloud lag, completely private.
+Clone the repository and launch the app directly:
 
----
+```bash
+git clone https://github.com/coolbros/hour-journal.git
+cd hour-journal
+python app.py
+```
 
-## ⌨️ Keyboard Shortcuts
+To run without a console window on Windows, use `pythonw`:
+
+```powershell
+pythonw app.py
+```
+
+If you want console output for troubleshooting, run `Debug_HourJournal.bat`.
+
+## Pinning to the Windows Taskbar
+
+1. Open the project folder in File Explorer.
+2. Right-click `HourJournal.lnk` and choose **Pin to taskbar** (on Windows 11, click **Show more options** first).
+
+> Note: `HourJournal.lnk`, `Launch_HourJournal.bat`, `Launch_HourJournal.vbs`, and `setup_shortcuts.ps1` reference the default installation path (`C:\Users\Agastya\Downloads\HourJournal`). Update the paths in `setup_shortcuts.ps1` and re-run it if you clone the repo elsewhere.
+
+## Keyboard Shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Ctrl + J` | ⚡ Jump to current hour |
-| `Ctrl + Left` | ◀ Previous day |
-| `Ctrl + Right` | ▶ Next day |
-| `Ctrl + T` | Jump to Today |
-| `Alt + Left` or `Esc` | Toggle between Calendar View & Day View |
+| `Ctrl + J` | Scroll to the current hour |
+| `Ctrl + Left` | Previous day |
+| `Ctrl + Right` | Next day |
+| `Ctrl + T` | Jump to today |
+| `Alt + Left` or `Esc` | Switch between Day view and Calendar view |
 
----
+## Project Structure
 
-## 📁 File Structure
+```text
+HourJournal/
+├── app.py                  # Main Tkinter UI and application state
+├── db.py                   # SQLite schema and queries
+├── assets/
+│   ├── app.ico             # Windows taskbar/shortcut icon
+│   └── app.png             # Window icon
+├── setup_shortcuts.ps1     # Creates Windows shortcuts
+├── Launch_HourJournal.vbs  # Silent launcher (no console window)
+├── Launch_HourJournal.bat  # Batch launcher
+└── Debug_HourJournal.bat   # Launches with console output attached
+```
 
-- `app.py`: Main application
-- `db.py`: SQLite database manager
-- `HourJournal.lnk`: Taskbar/Desktop shortcut
-- `Launch_HourJournal.vbs`: Silent launcher (no console window)
-- `assets/app.ico` & `app.png`: Custom high-res application icons
-- `journal.db`: Local SQLite database
-- `exports/`: Saved daily markdown summaries
+Your entries are stored locally in `journal.db`, and exported summaries are written to `exports/`. Both are listed in `.gitignore` so personal logs stay local.
